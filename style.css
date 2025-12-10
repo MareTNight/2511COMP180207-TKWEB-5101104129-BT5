@@ -1,0 +1,144 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Creepster', cursive;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0a0a0a;
+  color: #eee;
+}
+
+/* NAVBAR */
+.navbar {
+    background: black;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* THÊM 2 DÒNG NÀY */
+    position: fixed; /* Giữ navbar cố định khi cuộn */
+    z-index: 1000; /* Đặt chỉ số cao hơn mọi thứ khác */
+    width: 100%; /* Đảm bảo nó trải rộng toàn bộ chiều rộng */
+}
+
+.navbar h1 {
+  color: orange;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.navbar a {
+  color: #ccc;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.navbar a:hover {
+  color: orange;
+}
+
+/* HERO */
+.hero {
+  height: 100vh;
+   background-image: url("images/images\ \(2\).jpg");
+   
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-color: #000;
+}
+
+.hero-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 2;
+}
+
+.hero-text h2 {
+  font-size: 60px;
+  color: rgb(255, 236, 200);
+  text-shadow: 0 0 15px orange;
+}
+.hero-text p {
+  font-size: 30px;
+  color: rgb(255, 255, 255);
+  text-shadow: 0 0 15px rgba(255, 0, 0, 0.716);
+}
+
+.fog {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 40%, rgba(255,255,255,0.03), transparent),
+                radial-gradient(circle at 70% 60%, rgba(255,255,255,0.05), transparent);
+    animation: fogMove 12s infinite linear;
+    /* THÊM 2 DÒNG NÀY */
+    z-index: 1; /* Thấp hơn navbar (1000) */
+    pointer-events: none; /* RẤT QUAN TRỌNG: Cho phép click xuyên qua phần tử này */
+}
+@keyframes fogMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100px); }
+}
+
+/* SECTIONS */
+.section {
+  padding: 80px 20px;
+  max-width: 900px;
+  margin: auto;
+  text-align: center;
+}
+
+.section h2 {
+  color: orange;
+  margin-bottom: 20px;
+}
+
+.section.dark {
+  background: #111;
+}
+/* IMAGE */
+.activity-item {
+  width: 100%; /* Đảm bảo ảnh chiếm toàn bộ chiều rộng của div.item */
+    height: 150px; /* Cố định chiều cao để 4 item đều nhau */
+    object-fit: cover; /* RẤT QUAN TRỌNG: Cắt ảnh để vừa vặn mà không bị méo */
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+  gap: 20px;
+}
+
+.item {
+  background: #1c1c1c;
+  padding: 30px;
+  border-radius: 15px;
+  transition: 0.3s;
+  font-size: 20px;
+}
+
+.item:hover {
+  background: #ff8800;
+  color: black;
+  transform: scale(1.05);
+}
+
+/* FOOTER */
+footer {
+  background: black;
+  text-align: center;
+  padding: 20px;
+  color: #777;
+}
